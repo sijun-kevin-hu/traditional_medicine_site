@@ -1,0 +1,60 @@
+---
+import Site from '../../../layouts/Site.astro';
+import RichText from '../../../components/RichText.astro';
+import ArticleCard from '../../../components/ArticleCard.astro';
+import Newsletter from '../../../components/Newsletter.astro';
+import { articlePath, getArticles, getAuthor, safeUrl, type Article } from '../../../lib/content';
+import { categories, copy, formatDate, languageTag } from '../../../lib/i18n';
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map(article => ({
+    params: { lang: article.lang, slug: article.slug },
+    props: { article, related: articles.filter(other => other.lang === article.lang && other.category === article.category && other._id !== article._id).concat(articles.filter(other => other.lang === article.lang && other.category !== article.category)).slice(0, 3), translation: articles.find(other => other.lang !== article.lang && other.translationKey === article.translationKey) },
+  }));
+}
+const { article, related, translation } = Astro.props as { article: Article; related: Article[]; translation?: Article };
+const lang = article.lang;
+const t = copy[lang];
+const author = await getAuthor();
+const structuredData = {
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: article.title, description: article.summary,
+  datePublished: article.publishedAt, inLanguage: languageTag(lang),
+  mainEntityOfPage: new URL(articlePath(article), Astro.site).href,
+  ...(article.cover && { image: new URL(article.cover.url, Astro.site).href }),
+  ...(author?.name?.[lang] && { author: { '@type': 'Person', name: author.name[lang], url: new URL(`/${lang}/about/`, Astro.site).href } })
+};
+---
+<Site lang={lang} title={article.title} description={article.summary} image={article.cover?.url} alternate={translation ? articlePath(translation) : null} articleDate={article.publishedAt} structuredData={structuredData}>
+  <div class="shell">
+    <article class="article-detail">
+      <a class="text-link breadcrumb" href={`/${lang}/articles/`}>← {t.back}</a>
+      <header class="article-intro">
+        <p class="eyebrow"><span class="small-rule"></span>{categories[article.category][lang]}</p>
+        <h1>{article.title}</h1><p class="article-summary">{article.summary}</p>
+        <div class="article-meta"><span>{formatDate(article.publishedAt, lang)}</span>{author?.name?.[lang] && <span>{author.name[lang]}</span>}
+          <button type="button" id="share" class="text-link" data-copied={t.copied} data-failed={t.copyFailed}>{t.share} ↗</button><span id="share-status" role="status"></span>
+        </div>
+        {article.demo && <p class="demo-notice">{t.demo}</p>}
+      </header>
+      {article.cover && <img class="article-cover" src={article.cover.url} alt={article.cover.alt} width="1000" height="640" />}
+      <div class="article-content"><RichText blocks={article.body} />
+        {article.references?.length && <section class="references"><h2>{t.references}</h2><ol>{article.references.map(ref => <li>{safeUrl(ref.url) ? <a href={safeUrl(ref.url)} rel="noopener noreferrer">{ref.title}</a> : ref.title}</li>)}</ol></section>}
+        <aside class="article-disclaimer"><strong>{t.disclaimerTitle}</strong><p>{t.disclaimer}</p></aside>
+      </div>
+    </article>
+    {related.length > 0 && <section class="journal-section"><div class="section-heading"><h2>{t.related}</h2></div><div class="card-grid">{related.map(relatedArticle => <ArticleCard article={relatedArticle} />)}</div></section>}
+  </div>
+  <Newsletter lang={lang} />
+</Site>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#share')!;
+  const status = document.querySelector<HTMLElement>('#share-status')!;
+  button.addEventListener('click', async () => {
+    try {
+      if (navigator.share) await navigator.share({ title: document.title, url: location.href });
+      else { await navigator.clipboard.writeText(location.href); status.textContent = button.dataset.copied || ''; }
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === 'AbortError')) status.textContent = button.dataset.failed || '';
+    }
+  });
+</script>

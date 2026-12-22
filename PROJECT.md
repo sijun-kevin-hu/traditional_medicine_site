@@ -1,0 +1,51 @@
+# Project status
+
+## Overview
+
+Working name: 和养笔记 / Harmony Notes (placeholder pending owner approval).
+
+Bilingual, author-led TCM publication using Astro 5, TypeScript, Tailwind CSS 4, Sanity Studio, Resend and Cloudflare Pages.
+
+## Current milestone
+
+Initial public MVP and authoring integration implemented locally. The site builds 16 pages, including three Chinese/English sample article pairs. Local GitHub CI configuration and dependency lockfiles are in place. The project has not been hosted or connected to provider accounts.
+
+## Implemented
+
+- Chinese and English home, article library, article details, about and privacy pages.
+- Combined article search and category filters, related articles, social sharing, references and disclaimers.
+- Responsive ivory-and-jade editorial styling and generated local WebP imagery.
+- Canonical URLs, article language alternates, Open Graph, structured article metadata, sitemap, robots and 404 page.
+- Published-only Sanity content adapter, Chinese-first Studio with article and author schemas, draft preview, image uploads and language-specific article templates.
+- Cloudflare Pages subscription function using Resend contacts and a dedicated segment, with consent, validation and localized feedback.
+- [Provider configuration and launch guide](docs/DEPLOYMENT.md).
+
+## Verification
+
+- Astro type check and 16-page static build passed.
+- Sanity Studio type check and production bundle passed using placeholder configuration.
+- Browser smoke test passed at 390px: no horizontal overflow, image loading, category filters, search and empty state, matched translation link and article disclaimer. Desktop and Chinese mobile homepage visuals inspected.
+- Newsletter request checks passed with mocked provider responses, including invalid input, missing credentials, cross-origin rejection, new contact creation, existing unsubscribe preservation and provider failure.
+- Live Sanity authentication, Studio editing and publishing, webhook rebuilds, Resend signup/unsubscribe and production domain remain unverified.
+
+## Decisions
+
+- Chinese is the default language route. English and Chinese article documents publish independently and share a stable translation key.
+- Static site generation handles reader pages. Cloudflare Pages Functions handle server-only newsletter requests.
+- Sanity Studio is separate from the public site. Only invited author accounts may edit content.
+- Demonstration content is clearly labeled, excluded from search engines, and automatically replaced by Sanity data when configured.
+- The illustrative site artwork was produced with the built-in image generation tool and compressed to WebP. Asset prompts are recorded below.
+- No external service accounts, domains or paid plans have been provisioned.
+- Optional AI proofreading and translation are deferred until an author-reviewed draft workflow and provider costs are evaluated.
+
+## Artwork
+
+- `public/images/editorial.webp` — editorial photograph of a blank Chinese thread-bound notebook, jade tea bowl, linen, dried stems and filtered sunlight.
+- `public/images/botanical.webp` — close-up of ginkgo leaves, botanical stems, handmade ivory paper and ceramic dish in soft sidelight.
+- `public/images/notebook.webp` — cloth-bound journal, jade cup, stacked notebooks, linen and dark wood in afternoon light.
+
+All prompts specified realistic premium editorial photography with a warm, muted palette, no typography, logos, people or branding, and landscape composition.
+
+## Open launch inputs
+
+Publication name and domain; author name, biography and credentials; author-approved article content and images; Sanity project configuration; Resend credentials, segment and sending domain; Cloudflare Pages and GitHub connection. Configure bot protection and confirm real newsletter subscription, delivery, and unsubscribe before public launch.

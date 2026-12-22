@@ -1,0 +1,52 @@
+---
+import Site from '../../../layouts/Site.astro';
+import ArticleCard from '../../../components/ArticleCard.astro';
+import Newsletter from '../../../components/Newsletter.astro';
+import { articlesFor, demoMode, getArticles } from '../../../lib/content';
+import { categories, copy, languages, type Language } from '../../../lib/i18n';
+export function getStaticPaths() { return languages.map(lang => ({ params: { lang } })); }
+const lang = Astro.params.lang as Language;
+const t = copy[lang];
+const articles = articlesFor(await getArticles(), lang);
+---
+<Site lang={lang} title={t.libraryTitle} description={t.libraryIntro}>
+  <div class="shell">
+    <section class="page-intro"><p class="eyebrow"><span class="small-rule"></span>{t.journal}</p><h1>{t.libraryTitle}</h1><p>{t.libraryIntro}</p></section>
+    {demoMode && <p class="demo-notice">{t.demo}</p>}
+    <div class="library-controls">
+      <div class="filters" aria-label={lang === 'zh' ? '文章分类' : 'Article categories'}>
+        <button data-filter="all" aria-pressed="true">{t.all}</button>
+        {Object.entries(categories).map(([id, category]) => <button data-filter={id} aria-pressed="false">{category[lang]}</button>)}
+      </div>
+      <div class="search-wrap"><label class="sr-only" for="search">{t.search}</label><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder={t.searchPlaceholder} /></div>
+    </div>
+    <section class="journal-section library"><div class="card-grid">{articles.map(article => <ArticleCard article={article} />)}</div>
+      <p id="no-results" role="status" hidden>{t.noResults}</p>{!articles.length && <p>{t.empty}</p>}
+    </section>
+  </div>
+  <Newsletter lang={lang} />
+</Site>
+<script>
+  const articles = [...document.querySelectorAll<HTMLElement>('[data-article]')];
+  const filters = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const search = document.querySelector<HTMLInputElement>('#search')!;
+  const noResults = document.querySelector<HTMLElement>('#no-results')!;
+  let category = 'all';
+  function update() {
+    const words = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+    let count = 0;
+    for (const article of articles) {
+      const text = article.dataset.search?.toLocaleLowerCase() || '';
+      const visible = (category === 'all' || category === article.dataset.category) && words.every(word => text.includes(word));
+      article.hidden = !visible;
+      if (visible) count++;
+    }
+    noResults.hidden = count !== 0 || articles.length === 0;
+  }
+  filters.forEach(button => button.addEventListener('click', () => {
+    category = button.dataset.filter || 'all';
+    filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
+    update();
+  }));
+  search.addEventListener('input', update);
+</script>

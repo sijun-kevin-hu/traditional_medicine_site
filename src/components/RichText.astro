@@ -1,0 +1,35 @@
+---
+import { safeUrl, type BodyBlock, type TextBlock } from '../lib/content';
+const { blocks } = Astro.props as { blocks: BodyBlock[] };
+const escapeHtml = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+function inline(block: TextBlock) {
+  return block.children.map(span => (span.marks || []).reduce((text, mark) => {
+    if (mark === 'strong') return `<strong>${text}</strong>`;
+    if (mark === 'em') return `<em>${text}</em>`;
+    if (mark === 'underline') return `<u>${text}</u>`;
+    if (mark === 'strike-through') return `<s>${text}</s>`;
+    if (mark === 'code') return `<code>${text}</code>`;
+    const href = safeUrl(block.markDefs?.find(def => def._key === mark)?.href);
+    return href ? `<a href="${escapeHtml(href)}">${text}</a>` : text;
+  }, escapeHtml(span.text))).join('');
+}
+type Group = BodyBlock | { _type: 'list'; kind: 'bullet' | 'number'; items: TextBlock[] };
+const groups: Group[] = [];
+for (const block of blocks) {
+  if (block._type === 'block' && block.listItem) {
+    const previous = groups.at(-1);
+    if (previous?._type === 'list' && previous.kind === block.listItem) previous.items.push(block);
+    else groups.push({ _type: 'list', kind: block.listItem, items: [block] });
+  } else groups.push(block);
+}
+---
+<div class="rich-text">
+  {groups.map(block => block._type === 'image' ? (
+    block.url && <figure><img src={block.url} alt={block.alt} loading="lazy" />{block.caption && <figcaption>{block.caption}</figcaption>}</figure>
+  ) : block._type === 'list' ? (
+    block.kind === 'number' ? <ol>{block.items.map(item => <li set:html={inline(item)} />)}</ol> : <ul>{block.items.map(item => <li set:html={inline(item)} />)}</ul>
+  ) : block.style === 'h2' ? <h2 set:html={inline(block)} /> :
+    block.style === 'h3' ? <h3 set:html={inline(block)} /> :
+    block.style === 'blockquote' ? <blockquote set:html={inline(block)} /> : <p set:html={inline(block)} />
+  )}
+</div>

@@ -1,0 +1,27 @@
+{
+  "name": "harmony-notes-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "check": "tsc --noEmit",
+    "deploy": "sanity deploy"
+  },
+  "dependencies": {
+    "@portabletext/react": "^4.0.0",
+    "@portabletext/types": "^2.0.15",
+    "@sanity/image-url": "^1.2.0",
+    "@sanity/locale-zh-hans": "^2.1.44",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sanity": "^4.0.0",
+    "styled-components": "^6.1.15"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.9.0"
+  }
+}
