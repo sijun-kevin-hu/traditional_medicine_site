@@ -8,7 +8,7 @@ Bilingual, author-led TCM publication using Astro 5, TypeScript, Tailwind CSS 4,
 
 ## Current milestone
 
-Initial public MVP and authoring integration implemented locally. The site builds 16 pages, including three Chinese/English sample article pairs. Local GitHub CI configuration and dependency lockfiles are in place. The project has not been hosted or connected to provider accounts.
+Initial public MVP and authoring integration implemented locally. The site builds 16 pages, including three Chinese/English sample article pairs. GitHub repository is connected on the public `main` branch. Project checks passed on GitHub Actions. Sanity is connected to the public production dataset in the local environment. Studio authentication and publishing remain to be tested. Resend and Cloudflare Pages setup remains pending.
 
 ## Implemented
 
@@ -23,7 +23,8 @@ Initial public MVP and authoring integration implemented locally. The site build
 ## Verification
 
 - Astro type check and 16-page static build passed.
-- Sanity Studio type check and production bundle passed using placeholder configuration.
+- GitHub repository and successful Project checks workflow verified at commit `96980b1`.
+- Sanity Studio type check and production bundle passed with the configured Sanity project. The public Sanity API returned an empty article collection, Astro successfully built 10 pages using live data, and credentialed CORS for the local Studio origin was verified.
 - Browser smoke test passed at 390px: no horizontal overflow, image loading, category filters, search and empty state, matched translation link and article disclaimer. Desktop and Chinese mobile homepage visuals inspected.
 - Newsletter request checks passed with mocked provider responses, including invalid input, missing credentials, cross-origin rejection, new contact creation, existing unsubscribe preservation and provider failure.
 - Live Sanity authentication, Studio editing and publishing, webhook rebuilds, Resend signup/unsubscribe and production domain remain unverified.
@@ -35,7 +36,7 @@ Initial public MVP and authoring integration implemented locally. The site build
 - Sanity Studio is separate from the public site. Only invited author accounts may edit content.
 - Demonstration content is clearly labeled, excluded from search engines, and automatically replaced by Sanity data when configured.
 - The illustrative site artwork was produced with the built-in image generation tool and compressed to WebP. Asset prompts are recorded below.
-- No external service accounts, domains or paid plans have been provisioned.
+- The owner created a Sanity project on the free-plan setup path. No paid plans or domains have been provisioned.
 - Optional AI proofreading and translation are deferred until an author-reviewed draft workflow and provider costs are evaluated.
 
 ## Artwork
@@ -48,4 +49,4 @@ All prompts specified realistic premium editorial photography with a warm, muted
 
 ## Open launch inputs
 
-Publication name and domain; author name, biography and credentials; author-approved article content and images; Sanity project configuration; Resend credentials, segment and sending domain; Cloudflare Pages and GitHub connection. Configure bot protection and confirm real newsletter subscription, delivery, and unsubscribe before public launch.
+Publication name and domain; author name, biography and credentials; author-approved article content and images; Sanity Studio login and an author-approved published article; Resend credentials, segment and sending domain; Cloudflare Pages connection. Configure bot protection and confirm real newsletter subscription, delivery, and unsubscribe before public launch.
