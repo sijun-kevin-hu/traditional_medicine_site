@@ -3,7 +3,7 @@ import Site from '../../../layouts/Site.astro';
 import RichText from '../../../components/RichText.astro';
 import ArticleCard from '../../../components/ArticleCard.astro';
 import Newsletter from '../../../components/Newsletter.astro';
-import { articlePath, getArticles, getAuthor, safeUrl, type Article } from '../../../lib/content';
+import { articlePath, getArticles, getAuthor, readingMinutes, safeUrl, type Article } from '../../../lib/content';
 import { categories, copy, formatDate, languageTag } from '../../../lib/i18n';
 export async function getStaticPaths() {
   const articles = await getArticles();
@@ -29,9 +29,9 @@ const structuredData = {
     <article class="article-detail">
       <a class="text-link breadcrumb" href={`/${lang}/articles/`}>← {t.back}</a>
       <header class="article-intro">
-        <p class="eyebrow"><span class="small-rule"></span>{categories[article.category][lang]}</p>
+        <a class="eyebrow article-topic" href={`/${lang}/articles/?category=${article.category}`}>{categories[article.category][lang]}</a>
         <h1>{article.title}</h1><p class="article-summary">{article.summary}</p>
-        <div class="article-meta"><span>{formatDate(article.publishedAt, lang)}</span>{author?.name?.[lang] && <span>{author.name[lang]}</span>}
+        <div class="article-meta">{author?.name?.[lang] && <a href={`/${lang}/about/`}>{author.name[lang]}</a>}<time datetime={article.publishedAt}>{formatDate(article.publishedAt, lang)}</time><span>{readingMinutes(article)} {t.minutesRead}</span>
           <button type="button" id="share" class="text-link" data-copied={t.copied} data-failed={t.copyFailed}>{t.share} ↗</button><span id="share-status" role="status"></span>
         </div>
         {article.demo && <p class="demo-notice">{t.demo}</p>}
@@ -42,7 +42,7 @@ const structuredData = {
         <aside class="article-disclaimer"><strong>{t.disclaimerTitle}</strong><p>{t.disclaimer}</p></aside>
       </div>
     </article>
-    {related.length > 0 && <section class="journal-section"><div class="section-heading"><h2>{t.related}</h2></div><div class="card-grid">{related.map(relatedArticle => <ArticleCard article={relatedArticle} />)}</div></section>}
+    {related.length > 0 && <section class="journal-section"><div class="section-heading"><h2>{t.related}</h2></div><div class="card-grid">{related.map(relatedArticle => <ArticleCard article={relatedArticle} authorName={author?.name?.[lang]} />)}</div></section>}
   </div>
   <Newsletter lang={lang} />
 </Site>

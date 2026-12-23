@@ -25,7 +25,7 @@ const metaImage = new URL(image || '/images/editorial.webp', Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={metaDescription} />
-    <meta name="theme-color" content="#f6f3eb" />
+    <meta name="theme-color" content="#fbfaf7" />
     <title>{metaTitle}</title>
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang={languageTag(lang)} href={canonical} />
@@ -57,6 +57,7 @@ const metaImage = new URL(image || '/images/editorial.webp', Astro.site);
           <a href={base} aria-current={current === base ? 'page' : undefined}>{t.home}</a>
           <a href={`${base}articles/`} aria-current={current.startsWith(`${base}articles/`) ? 'page' : undefined}>{t.articles}</a>
           <a href={`${base}about/`} aria-current={current === `${base}about/` ? 'page' : undefined}>{t.about}</a>
+          <a class="mobile-subscribe" href={`${base}#newsletter`}>{t.subscribe}</a>
         </nav>
         <div class="header-actions">
           {equivalent ? <a class="language-switch" href={equivalent} lang={languageTag(opposite)}>{t.alternate}</a> : <a class="language-switch" href={`/${opposite}/articles/`} title={t.translationUnavailable}>{t.alternate}</a>}

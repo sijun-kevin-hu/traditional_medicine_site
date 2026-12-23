@@ -1,0 +1,29 @@
+---
+import ArticleCard from './ArticleCard.astro';
+import type { Article } from '../lib/content';
+import { categories, type Category, type Language } from '../lib/i18n';
+
+const { articles, lang, authorName, heading = 'h2', limit } = Astro.props as {
+  articles: Article[];
+  lang: Language;
+  authorName?: string;
+  heading?: 'h2' | 'h3';
+  limit?: number;
+};
+const Heading = heading;
+const groups = (Object.keys(categories) as Category[]).map(category => ({
+  category,
+  title: categories[category][lang],
+  articles: articles.filter(article => article.category === category).slice(0, limit),
+})).filter(group => group.articles.length);
+---
+<div class="topic-sections">
+  {groups.map(group => (
+    <section class="topic-section" data-article-group={group.category} id={`topic-${group.category}`}>
+      <Heading class="topic-heading">{group.title}</Heading>
+      <div class:list={['card-grid', { 'single-topic-card': group.articles.length === 1 }]}>
+        {group.articles.map(article => <ArticleCard article={article} authorName={authorName} heading={heading === 'h2' ? 'h3' : 'h4'} />)}
+      </div>
+    </section>
+  ))}
+</div>

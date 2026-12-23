@@ -59,6 +59,15 @@ export function getAuthor(): Promise<Author | null> {
 
 export const articlePath = (article: Article) => `/${article.lang}/articles/${article.slug}/`;
 export const articlesFor = (articles: Article[], lang: Language) => articles.filter(article => article.lang === lang);
+
+export function readingMinutes(article: Article): number {
+  const text = article.body.flatMap(block => block._type === 'block'
+    ? block.children.map(span => span.text)
+    : []).join(' ');
+  const hanCharacters = text.match(/\p{Script=Han}/gu)?.length || 0;
+  const otherWords = text.replace(/\p{Script=Han}/gu, ' ').match(/[\p{L}\p{N}]+/gu)?.length || 0;
+  return Math.max(1, Math.ceil(hanCharacters / 300 + otherWords / 220));
+}
 export const safeUrl = (url?: string) => {
   if (!url) return undefined;
   try {

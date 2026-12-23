@@ -1,42 +1,64 @@
 ---
 import Site from '../../layouts/Site.astro';
-import ArticleCard from '../../components/ArticleCard.astro';
+import ArticleSections from '../../components/ArticleSections.astro';
 import Newsletter from '../../components/Newsletter.astro';
-import { articlePath, articlesFor, demoMode, getArticles } from '../../lib/content';
-import { categories, copy, languages, type Language } from '../../lib/i18n';
+import { articlePath, articlesFor, demoMode, getArticles, getAuthor, readingMinutes } from '../../lib/content';
+import { categories, copy, formatDate, languages, type Language } from '../../lib/i18n';
+
 export function getStaticPaths() { return languages.map(lang => ({ params: { lang } })); }
 const lang = Astro.params.lang as Language;
 const t = copy[lang];
-const articles = articlesFor(await getArticles(), lang);
+const [allArticles, author] = await Promise.all([getArticles(), getAuthor()]);
+const articles = articlesFor(allArticles, lang);
 const featured = articles.find(article => article.featured) || articles[0];
+const recent = articles.filter(article => article._id !== featured?._id);
+const authorName = author?.name?.[lang];
+const library = `/${lang}/articles/`;
 ---
 <Site lang={lang}>
   <div class="shell">
-    <section class="hero">
-      <div class="hero-copy">
+    <section class="journal-intro">
+      <div>
         <p class="eyebrow"><span class="small-rule"></span>{t.journal}</p>
-        <h1>{t.heroTitle}</h1>
-        <p class="hero-description">{t.heroIntro}</p>
-        <a class="button primary-button" href={`/${lang}/articles/`}>{t.explore}<span aria-hidden="true">↗</span></a>
+        <h1>{lang === 'zh' ? '中医与生活' : 'Chinese medicine & everyday life'}</h1>
+        <p class="journal-description">{t.heroIntro}</p>
       </div>
-      <div class="hero-art">
-        <img src="/images/editorial.webp" alt={lang === 'zh' ? '自然光下的书册、青瓷茶杯与植物' : 'A notebook, jade tea cup, and botanical stems in softly filtered light'} width="900" height="760" fetchpriority="high" />
-        <span class="art-caption" aria-hidden="true"><span>和</span><i></i><span>养</span></span>
-      </div>
+      <form class="search-wrap home-search" action={library} method="get">
+        <label class="sr-only" for="home-search">{t.search}</label>
+        <span aria-hidden="true" class="search-icon"></span>
+        <input id="home-search" name="q" type="search" placeholder={t.searchPlaceholder} />
+        <button type="submit" class="search-submit" aria-label={t.search}>→</button>
+      </form>
     </section>
+
+    <nav class="topics-bar" aria-label={t.browseTopics}>
+      <span class="topics-label">{t.browseTopics}</span>
+      <a class="topic-link" href={library}>{t.all}</a>
+      {Object.entries(categories).map(([id, category]) => <a class="topic-link" href={`${library}?category=${id}`}>{category[lang]}</a>)}
+    </nav>
     {demoMode && <p class="demo-notice">{t.demo}</p>}
-    <section class="journal-section">
-      <div class="section-heading"><div><p class="eyebrow"><span class="small-rule"></span>{t.featured}</p><h2>{lang === 'zh' ? '值得一读' : 'From the journal'}</h2></div><a class="text-link" href={`/${lang}/articles/`}>{t.allArticles} <span aria-hidden="true">↗</span></a></div>
-      {featured ? <div class="feature">
-        {featured.cover && <a href={articlePath(featured)} class="feature-image"><img src={featured.cover.url} alt={featured.cover.alt} width="680" height="400" loading="lazy" /></a>}
-        <div class="feature-copy"><p class="eyebrow">{categories[featured.category][lang]}</p><h3><a href={articlePath(featured)}>{featured.title}</a></h3><p>{featured.summary}</p><a class="text-link" href={articlePath(featured)}>{t.read} <span aria-hidden="true">↗</span></a></div>
-      </div> : <p>{t.empty}</p>}
-    </section>
-    <section class="journal-section latest">
-      <div class="section-heading"><h2>{t.recent}</h2><a class="text-link" href={`/${lang}/articles/`}>{t.allArticles} <span aria-hidden="true">↗</span></a></div>
-      <div class="card-grid">{articles.slice(0, 6).map(article => <ArticleCard article={article} />)}</div>
-      {!articles.length && <p>{t.empty}</p>}
-    </section>
+
+    {featured ? <section class="featured-section">
+      <div class="section-heading"><h2>{t.featured}</h2><a class="text-link" href={library}>{t.allArticles} <span aria-hidden="true">→</span></a></div>
+      <a class="feature" href={articlePath(featured)}>
+        <div class="feature-image"><img src={featured.cover?.url || '/images/editorial.webp'} alt={featured.cover?.alt || ''} width="760" height="480" fetchpriority="high" /></div>
+        <div class="feature-copy">
+          <p class="card-category">{categories[featured.category][lang]}</p>
+          <h3>{featured.title}</h3>
+          <p>{featured.summary}</p>
+          <div class="metadata">{authorName && <span>{authorName}</span>}<time datetime={featured.publishedAt}>{formatDate(featured.publishedAt, lang)}</time></div>
+          <div class="card-footer"><span class="reading-time"><span class="read-arrow" aria-hidden="true">→</span>{readingMinutes(featured)} {t.minutesRead}</span></div>
+        </div>
+      </a>
+    </section> : <section class="empty-library">
+      <img src="/images/editorial.webp" alt="" width="760" height="480" />
+      <div><h2>{t.recent}</h2><p>{t.empty}</p><a class="text-link" href="#newsletter">{t.subscribe} <span aria-hidden="true">→</span></a></div>
+    </section>}
+
+    {recent.length > 0 && <section class="journal-section latest">
+      <div class="section-heading"><h2>{t.recent}</h2><a class="text-link" href={library}>{t.allArticles} <span aria-hidden="true">→</span></a></div>
+      <ArticleSections articles={recent} lang={lang} authorName={authorName} heading="h3" limit={3} />
+    </section>}
   </div>
   <Newsletter lang={lang} />
 </Site>
