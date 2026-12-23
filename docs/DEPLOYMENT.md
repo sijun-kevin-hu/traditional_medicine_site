@@ -25,7 +25,7 @@ References: [Cloudflare Pages deploy hooks](https://developers.cloudflare.com/pa
 1. Verify an approved sending domain and create a dedicated newsletter segment.
 2. Create a Resend API key suitable for managing contacts. Store `RESEND_API_KEY` and `RESEND_NEWSLETTER_SEGMENT_ID` as Cloudflare Pages Function environment secrets. Never add them to public build variables or source.
 3. The endpoint `POST /api/subscribe` checks consent, email, origin and a honeypot before creating contacts. Existing globally unsubscribed contacts remain unsubscribed. Use Resend Broadcasts to send manually with unsubscribe links. Review bot protection/rate limits and a confirmed re-subscription workflow before public launch.
-4. Test a real signup, duplicate signup, unsubscribe, and failure. Preview locally using Wrangler Pages dev with `dist` and `.dev.vars` after a build, using test credentials only.
+4. Test a real signup, duplicate signup, unsubscribe, and failure. Configure ignored `.dev.vars` for local testing and run `npm run preview:pages` to build and serve the site with its Pages Function at `http://localhost:8788`.
 
 References: [Cloudflare Pages Functions](https://developers.cloudflare.com/pages/functions/get-started/), [Resend contacts](https://resend.com/docs/api-reference/contacts/create-contact).
 

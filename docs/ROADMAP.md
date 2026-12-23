@@ -28,7 +28,8 @@ Local implementations are complete and provider-backed checks remain pending unt
 - [x] Connect GitHub and verify CI.
 - [x] Connect the Sanity production dataset locally and verify published-content reads and local Studio CORS.
 - [ ] Verify authenticated Sanity editing and publishing, then deploy the Studio.
-- [ ] Connect Cloudflare Pages and Resend using approved free plans; confirm limits and domain ownership.
+- [x] Configure the Resend API key and newsletter segment locally, verify API access, and serve the signup form through a local Pages preview.
+- [ ] Connect Cloudflare Pages and configure the Resend sending domain using approved free plans; confirm limits and domain ownership.
 - [ ] Restrict Sanity Studio access to invited authors and configure CORS, publish-only webhooks and deploy hook.
 - [ ] Verify real publish/update/unpublish, newsletter subscription/unsubscribe, mobile Studio editing and production SEO.
 - [ ] Launch after owner review.
