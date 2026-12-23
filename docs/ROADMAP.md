@@ -29,8 +29,10 @@ Local implementations are complete and provider-backed checks remain pending unt
 - [x] Connect the Sanity production dataset locally and verify published-content reads and local Studio CORS.
 - [ ] Verify authenticated Sanity editing and publishing, then deploy the Studio.
 - [x] Configure the Resend API key and newsletter segment locally, verify API access, and serve the signup form through a local Pages preview.
-- [ ] Connect Cloudflare Pages and configure the Resend sending domain using approved free plans; confirm limits and domain ownership.
-- [ ] Restrict Sanity Studio access to invited authors and configure CORS, publish-only webhooks and deploy hook.
+- [x] Deploy Cloudflare Pages on its free `pages.dev` subdomain, link GitHub, synchronize Wrangler settings and configure production newsletter secrets.
+- [ ] Configure a verified Resend sending domain for newsletter broadcasts.
+- [x] Create a production-only Sanity publishing webhook and Cloudflare deploy hook.
+- [ ] Restrict hosted Sanity Studio access to invited authors and verify its credentialed origin.
 - [ ] Verify real publish/update/unpublish, newsletter subscription/unsubscribe, mobile Studio editing and production SEO.
 - [ ] Launch after owner review.
 

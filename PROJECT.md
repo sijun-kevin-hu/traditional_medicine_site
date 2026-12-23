@@ -8,7 +8,7 @@ Bilingual, author-led TCM publication using Astro 5, TypeScript, Tailwind CSS 4,
 
 ## Current milestone
 
-Initial public MVP and authoring integration implemented locally. The site builds 16 pages, including three Chinese/English sample article pairs. GitHub repository is connected on the public `main` branch. Project checks passed on GitHub Actions. Sanity is connected to the public production dataset in the local environment. Studio authentication and publishing remain to be tested. Resend API access and the dedicated newsletter segment are configured locally. Cloudflare Pages hosting and the sending domain remain pending.
+Initial MVP is deployed on [Cloudflare Pages](https://traditional-medicine-site.pages.dev). Demo content is replaced by published Sanity data. GitHub repository is connected on the public `main` branch. Project checks passed on GitHub Actions. Sanity is connected to the public production dataset in the local environment. Studio authentication and publishing remain to be tested. Resend API access and the dedicated newsletter segment are configured locally. Official Cloudflare agent skills and the Codex Cloudflare MCP are installed, with OAuth verified. The Pages project is Git-connected to `main`; `wrangler.toml` is synchronized from the dashboard. Production newsletter secrets are configured. A Sanity webhook is enabled for published article and author changes. The Resend sending domain and live publishing verification remain pending.
 
 ## Implemented
 
@@ -26,9 +26,11 @@ Initial public MVP and authoring integration implemented locally. The site build
 - GitHub repository and successful Project checks workflow verified at commit `96980b1`.
 - Sanity Studio type check and production bundle passed with the configured Sanity project. Fixed a reserved reference-type naming conflict and verified with the Sanity CLI schema validator (zero errors and warnings). Fixed missing IDs for Chinese Studio navigation and preview views. Local checks validate the schema, serialize all four navigation panes, and verify each language filter and article template. The checks are included in the GitHub workflow for the next push. The public Sanity API returned an empty article collection, Astro successfully built 10 pages using live data, and credentialed CORS for the local Studio origin was verified.
 - Browser smoke test passed at 390px: no horizontal overflow, image loading, category filters, search and empty state, matched translation link and article disclaimer. Desktop and Chinese mobile homepage visuals inspected.
-- Resend authenticated successfully and the dedicated newsletter segment was verified by a read-only API request. The local Cloudflare Pages preview compiled and served the site, and rejected invalid newsletter requests with HTTP 400. A real consent-based signup, duplicate signup, and unsubscribe remain to be tested.
+- Resend authenticated successfully and the dedicated newsletter segment was verified by a read-only API request. The local Cloudflare Pages preview compiled and served the site, and rejected invalid newsletter requests with HTTP 400. The owner confirmed a successful local consent-based signup through the Pages preview. Duplicate signup, unsubscribe, and production signup remain to be tested.
 - Newsletter request checks passed with mocked provider responses, including invalid input, missing credentials, cross-origin rejection, new contact creation, existing unsubscribe preservation and provider failure.
-- Live Sanity authentication, Studio editing and publishing, webhook rebuilds, Resend signup/unsubscribe and production domain remain unverified.
+- Cloudflare Pages production deployment succeeded. Both language homepages and the sitemap returned HTTP 200 with the correct canonical domain, and the hosted newsletter endpoint rejected invalid input with HTTP 400.
+- Resend production credentials were uploaded as encrypted Pages secrets. Sanity publishing webhook is enabled for create, update and delete events in production, filtered to article and author documents; draft and version triggers are disabled.
+- Hosted Studio access, an author-approved publishing cycle, production signup/unsubscribe, and the email sending domain remain unverified.
 
 ## Decisions
 
@@ -50,4 +52,4 @@ All prompts specified realistic premium editorial photography with a warm, muted
 
 ## Open launch inputs
 
-Publication name and domain; author name, biography and credentials; author-approved article content and images; Sanity Studio login and an author-approved published article; Resend newsletter signup test and sending domain; Cloudflare Pages connection. Configure bot protection and confirm real newsletter subscription, delivery, and unsubscribe before public launch.
+Publication name and optional custom domain; author name, biography and credentials; author-approved article content and images; hosted Sanity Studio access and an author-approved published article; Resend production newsletter signup test and a verified sending domain for actual newsletter broadcasts. Configure bot protection and confirm real newsletter subscription, delivery, and unsubscribe before public launch.
