@@ -1,5 +1,10 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 
+export const articleTemplates = [
+  { id: 'article-zh', title: '新建中文文章', schemaType: 'article', value: { lang: 'zh' } },
+  { id: 'article-en', title: '新建英文文章', schemaType: 'article', value: { lang: 'en' } },
+];
+
 export const article = defineType({
   name: 'article',
   title: '文章',
@@ -45,7 +50,7 @@ export const article = defineType({
         ] })
       ], validation: rule => rule.required().min(1) }),
     defineField({ name: 'references', title: '参考资料', description: '添加资料名称和链接，发布前请核对。', type: 'array',
-      of: [defineArrayMember({ type: 'object', name: 'reference', fields: [
+      of: [defineArrayMember({ type: 'object', name: 'articleReference', title: '参考资料', fields: [
         defineField({ name: 'title', title: '资料名称', type: 'string', validation: rule => rule.required() }),
         defineField({ name: 'url', title: '资料链接', type: 'url', validation: rule => rule.uri({ scheme: ['http', 'https'] }) })
       ] })] }),

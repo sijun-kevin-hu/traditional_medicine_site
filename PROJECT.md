@@ -24,7 +24,7 @@ Initial public MVP and authoring integration implemented locally. The site build
 
 - Astro type check and 16-page static build passed.
 - GitHub repository and successful Project checks workflow verified at commit `96980b1`.
-- Sanity Studio type check and production bundle passed with the configured Sanity project. The public Sanity API returned an empty article collection, Astro successfully built 10 pages using live data, and credentialed CORS for the local Studio origin was verified.
+- Sanity Studio type check and production bundle passed with the configured Sanity project. Fixed a reserved reference-type naming conflict and verified with the Sanity CLI schema validator (zero errors and warnings). Fixed missing IDs for Chinese Studio navigation and preview views. Local checks validate the schema, serialize all four navigation panes, and verify each language filter and article template. The checks are included in the GitHub workflow for the next push. The public Sanity API returned an empty article collection, Astro successfully built 10 pages using live data, and credentialed CORS for the local Studio origin was verified.
 - Browser smoke test passed at 390px: no horizontal overflow, image loading, category filters, search and empty state, matched translation link and article disclaimer. Desktop and Chinese mobile homepage visuals inspected.
 - Newsletter request checks passed with mocked provider responses, including invalid input, missing credentials, cross-origin rejection, new contact creation, existing unsubscribe preservation and provider failure.
 - Live Sanity authentication, Studio editing and publishing, webhook rebuilds, Resend signup/unsubscribe and production domain remain unverified.
