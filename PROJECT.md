@@ -13,8 +13,8 @@ Initial MVP is deployed on [Cloudflare Pages](https://traditional-medicine-site.
 ## Implemented
 
 - Chinese and English home, article library, article details, about and privacy pages.
-- Combined article search and category filters, related articles, social sharing, references and disclaimers.
-- Responsive ivory-and-jade editorial styling and generated local WebP imagery.
+- Article-first browsing with compact introductions, searchable topic groups, linked topic filters, estimated reading times, related articles, social sharing, references and disclaimers.
+- Responsive ivory-and-jade editorial styling, consistent article cards, improved reading typography and generated local WebP imagery.
 - Canonical URLs, article language alternates, Open Graph, structured article metadata, sitemap, robots and 404 page.
 - Published-only Sanity content adapter, Chinese-first Studio with article and author schemas, draft preview, image uploads and language-specific article templates.
 - Cloudflare Pages subscription function using Resend contacts and a dedicated segment, with consent, validation and localized feedback.
@@ -25,7 +25,8 @@ Initial MVP is deployed on [Cloudflare Pages](https://traditional-medicine-site.
 - Astro type check and 16-page static build passed.
 - GitHub repository and successful Project checks workflow verified at commit `96980b1`.
 - Sanity Studio type check and production bundle passed with the configured Sanity project. Fixed a reserved reference-type naming conflict and verified with the Sanity CLI schema validator (zero errors and warnings). Fixed missing IDs for Chinese Studio navigation and preview views. Local checks validate the schema, serialize all four navigation panes, and verify each language filter and article template. The checks are included in the GitHub workflow for the next push. The public Sanity API returned an empty article collection, Astro successfully built 10 pages using live data, and credentialed CORS for the local Studio origin was verified.
-- Browser smoke test passed at 390px: no horizontal overflow, image loading, category filters, search and empty state, matched translation link and article disclaimer. Desktop and Chinese mobile homepage visuals inspected.
+- Redesigned library and homepage smoke tested at 1200px and 390px: topic groups, direct topic links, search and empty states, responsive width, article reading times and disclaimers passed.
+- Initial browser smoke test passed at 390px: no horizontal overflow, image loading, category filters, search and empty state, matched translation link and article disclaimer. Desktop and Chinese mobile homepage visuals inspected.
 - Resend authenticated successfully and the dedicated newsletter segment was verified by a read-only API request. The local Cloudflare Pages preview compiled and served the site, and rejected invalid newsletter requests with HTTP 400. The owner confirmed a successful local consent-based signup through the Pages preview. Duplicate signup, unsubscribe, and production signup remain to be tested.
 - Newsletter request checks passed with mocked provider responses, including invalid input, missing credentials, cross-origin rejection, new contact creation, existing unsubscribe preservation and provider failure.
 - Cloudflare Pages production deployment succeeded. Both language homepages and the sitemap returned HTTP 200 with the correct canonical domain, and the hosted newsletter endpoint rejected invalid input with HTTP 400.
